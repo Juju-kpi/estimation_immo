@@ -57,19 +57,20 @@ export async function POST(req) {
     const body = await req.json();
 
     // ── Validation des champs obligatoires ────────
-    const { address, type, surface, project, name, email, phone, callConsent, floor } = body;
+    const { address, type, surface, project, name, email, phone, callConsent, floor, situation, lang } = body;
+    const en = lang === "en";
 
     if (!address || typeof address !== "string" || address.length > 500) {
-      return NextResponse.json({ success: false, error: "Adresse invalide." }, { status: 400 });
+      return NextResponse.json({ success: false, error: en ? "Invalid address." : "Adresse invalide." }, { status: 400 });
     }
     if (!name || typeof name !== "string" || name.length > 200) {
-      return NextResponse.json({ success: false, error: "Nom invalide." }, { status: 400 });
+      return NextResponse.json({ success: false, error: en ? "Invalid name." : "Nom invalide." }, { status: 400 });
     }
     if (!isValidEmail(email)) {
-      return NextResponse.json({ success: false, error: "Email invalide." }, { status: 400 });
+      return NextResponse.json({ success: false, error: en ? "Invalid email address." : "Email invalide." }, { status: 400 });
     }
     if (!phone || typeof phone !== "string" || phone.length < 8 || phone.length > 20) {
-      return NextResponse.json({ success: false, error: "Téléphone invalide." }, { status: 400 });
+      return NextResponse.json({ success: false, error: en ? "Invalid phone number." : "Téléphone invalide." }, { status: 400 });
     }
 
     // ── Échappement de tous les champs ────────────
@@ -82,6 +83,8 @@ export async function POST(req) {
       email: escapeHtml(email),
       phone: escapeHtml(phone),
       floor: escapeHtml(String(floor ?? "")),
+      situation: escapeHtml(typeof situation === "string" ? situation.slice(0, 120) : ""),
+      lang: en ? "Anglais (formulaire /en/valuation)" : "Français",
       callConsent: callConsent === true ? "Oui" : "Non",
     };
 
@@ -92,6 +95,8 @@ export async function POST(req) {
       <p><strong>Surface:</strong> ${safe.surface} m²</p>
       <p><strong>Projet de vente:</strong> ${safe.project}</p>
       ${safe.type === "Appartement" ? `<p><strong>Étage:</strong> ${safe.floor}</p>` : ""}
+      ${safe.situation ? `<p><strong>Situation:</strong> ${safe.situation}</p>` : ""}
+      <p><strong>Langue du contact:</strong> ${safe.lang}</p>
       <p><strong>Nom:</strong> ${safe.name}</p>
       <p><strong>Email:</strong> ${safe.email}</p>
       <p><strong>Téléphone:</strong> ${safe.phone}</p>
@@ -102,7 +107,7 @@ export async function POST(req) {
     const { error: sendError } = await resend.emails.send({
       from: "onboarding@resend.dev",
       to: "smh.redirection@gmail.com",
-      subject: `Nouveau lead — ${safe.name} (${safe.type ?? "N/A"})`,
+      subject: `Nouveau lead${en ? " (EN)" : ""} : ${safe.name} (${safe.type || "N/A"})`,
       html: emailHtml,
     });
     if (sendError) throw new Error(`Resend: ${sendError.message}`);

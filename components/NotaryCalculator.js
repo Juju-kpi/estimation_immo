@@ -2,8 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Calculator } from "lucide-react";
-import { fraisNotaire, round100 } from "../lib/notaire";
-import { trackClick } from "./Tracker";
+import { fraisNotaire, round100 } from "@/lib/notaire";
+import { trackClick } from "@/components/Tracker";
 
 const eur = (n) => `${round100(n).toLocaleString("fr-FR").replace(/ | /g, " ")} €`;
 

@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { AGENT_NAME, UPDATED_LABEL, YEARS_EXPERIENCE } from "../lib/site";
+import { AGENT_NAME, UPDATED_LABEL } from "@/lib/site";
+import { ui } from "@/lib/i18n";
 
-// Ligne auteur + fraîcheur sous le H1 des guides (signal E-E-A-T)
-export function Byline({ readingTime, updated = UPDATED_LABEL }) {
+// Ligne auteur et fraîcheur sous le titre des guides (signal E-E-A-T)
+export function Byline({ readingTime, updated = UPDATED_LABEL, lang = "fr" }) {
+  const b = ui(lang).byline;
   return (
     <p className="seo-byline">
-      Par <Link href="/nous">{AGENT_NAME}</Link>, agente Leggett · {YEARS_EXPERIENCE} ans d'expérience à Paris
+      {b.by} <Link href={lang === "en" ? "/en/marie-houlier" : "/nous"}>{AGENT_NAME}</Link>, {b.role} · {b.years}
       <span aria-hidden="true"> · </span>
-      Mis à jour en {updated}
-      {readingTime ? <><span aria-hidden="true"> · </span>{readingTime} min de lecture</> : null}
+      {b.updated} {updated}
+      {readingTime ? <><span aria-hidden="true"> · </span>{readingTime} {b.read}</> : null}
     </p>
   );
 }
@@ -26,11 +28,12 @@ export function FaqList({ faq }) {
   );
 }
 
-// Fil d'Ariane visible — items : [{ name, path? }], le dernier est la page courante
-export function Breadcrumb({ items }) {
+// Fil d'Ariane visible : items [{ name, path? }], le dernier est la page courante
+export function Breadcrumb({ items, lang = "fr" }) {
+  const t = ui(lang);
   return (
-    <nav className="breadcrumb" aria-label="Fil d'Ariane">
-      <Link href="/">Accueil</Link>
+    <nav className="breadcrumb" aria-label={t.crumbAria}>
+      <Link href={t.home}>{t.homeLabel}</Link>
       {items.map((it, i) => (
         <span key={i} className="breadcrumb-item">
           <span aria-hidden="true">›</span>
@@ -41,7 +44,7 @@ export function Breadcrumb({ items }) {
   );
 }
 
-// Grille de liens vers des secteurs (arrondissements / communes)
+// Grille de liens vers des secteurs (arrondissements, communes)
 export function ZoneChips({ zones, label }) {
   return (
     <div className="zone-chips" aria-label={label}>

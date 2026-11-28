@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "postbuild": "node scripts/indexnow.mjs"
+    "postbuild": "node scripts/indexnow.mjs",
+    "check:dashes": "node scripts/check-dashes.mjs"
   },
   "dependencies": {
     "next": "latest",
