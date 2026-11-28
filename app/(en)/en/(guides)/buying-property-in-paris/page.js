@@ -7,7 +7,7 @@ import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 const PATH = "/en/buying-property-in-paris";
 const TITLE = "Buying property in Paris: the process, step by step";
-const DESC = "How buying a home in Paris works: the offer, the preliminary contract, the notaire, closing costs, mortgages for non-residents and the pitfalls to avoid, with a local agent.";
+const DESC = "How buying a home in Paris works: the offer, the preliminary contract, the notaire, closing costs and mortgages for non-residents, with a local agent.";
 
 export const metadata = {
   title: TITLE,

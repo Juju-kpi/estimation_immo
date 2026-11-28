@@ -4,7 +4,7 @@ import { alternatesFor } from "@/lib/routes";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 export const metadata = {
-  title: "Estimation immobilière gratuite à Paris, rappel sous 24 h",
+  title: "Estimation immobilière gratuite à Paris",
   description: "Décrivez votre bien en 3 minutes : Marie Houlier, conseillère Leggett, étudie les ventes réelles de votre rue et vous rappelle sous 24 h. Gratuit et confidentiel.",
   alternates: alternatesFor("/estimation"),
   openGraph: {

@@ -5,7 +5,7 @@ import { SITE_URL, OG_IMAGE } from "@/lib/site";
 import { alternatesFor } from "@/lib/routes";
 
 const TITLE = "Immobilier de prestige à Paris : estimation et vente accompagnée";
-const DESC = "Lieux singuliers, adresses rares : Marie Houlier, conseillère Leggett, estime votre bien sur place et vous accompagne pour vendre ou acheter à Paris et dans l'Ouest parisien.";
+const DESC = "Lieux singuliers, adresses rares : Marie Houlier, conseillère Leggett, estime votre bien sur place et vous accompagne pour vendre ou acheter à Paris.";
 
 export const metadata = {
   title: { absolute: TITLE },

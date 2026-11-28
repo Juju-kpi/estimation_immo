@@ -4,7 +4,7 @@ import { alternatesFor } from "@/lib/routes";
 import { SITE_URL, YEARS_EXPERIENCE, OG_IMAGE } from "@/lib/site";
 
 export const metadata = {
-  title: "Marie Houlier, conseillère immobilière de prestige à Paris",
+  title: { absolute: "Marie Houlier, conseillère immobilière de prestige à Paris" },
   description: `Marie Houlier, conseillère affiliée Leggett depuis ${YEARS_EXPERIENCE} ans à Paris, accompagne la vente et l'achat de lieux singuliers, de l'estimation à la signature.`,
   alternates: alternatesFor("/nous"),
   openGraph: {

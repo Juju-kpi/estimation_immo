@@ -7,7 +7,7 @@ import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 const PATH = "/en/sell-paris-apartment-from-abroad";
 const TITLE = "Selling your Paris apartment from abroad";
-const DESC = "Living in the US, the UK or elsewhere? Sell your Paris apartment without flying in: valuation, viewings, offers, signing by proxy and the tax rules for non-residents.";
+const DESC = "Living in the US, the UK or elsewhere? Sell your Paris apartment without flying in: valuation, viewings, signing by proxy and non-resident tax rules.";
 
 export const metadata = {
   title: TITLE,
