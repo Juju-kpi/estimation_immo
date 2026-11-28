@@ -1,48 +1,38 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { PhoneCall, Mail, CheckCircle2 } from "lucide-react";
-import { trackClick } from "./Tracker";
-import { AGENT_NAME, PHONE, PHONE_DISPLAY, EMAIL, YEARS_EXPERIENCE } from "../lib/site";
+import { usePathname } from "next/navigation";
+import { PhoneCall, Mail, Check } from "lucide-react";
+import { trackClick } from "@/components/Tracker";
+import { AGENT_NAME, PHONE, PHONE_DISPLAY, PHONE_DISPLAY_INTL, EMAIL } from "@/lib/site";
+import { ui } from "@/lib/i18n";
+import { isEnglishPath } from "@/lib/routes";
 
-// Encart "contact humain" affiché en fin de guide : une vraie personne, joignable directement.
-export default function AdvisorBox({
-  title = "Parlons de votre projet, simplement",
-  text,
-  source = "advisor",
-}) {
+// Encart « contact humain » en fin de guide : une vraie personne, joignable directement.
+export default function AdvisorBox({ title, text, source = "advisor" }) {
+  const pathname = usePathname() || "/";
+  const lang = isEnglishPath(pathname) ? "en" : "fr";
+  const t = ui(lang);
+  const a = t.advisor;
   return (
-    <aside className="advisor-box" aria-label={`Contacter ${AGENT_NAME}`}>
+    <aside className="advisor-box" aria-label={`${t.mobileAria}`}>
       <div className="advisor-photo">
-        <Image
-          src="/marie_houlier.jpg"
-          alt={`${AGENT_NAME}, conseillère immobilière Leggett à Paris et en Île-de-France`}
-          width={112}
-          height={112}
-          quality={80}
-        />
+        <Image src="/marie-portrait.jpg" alt={AGENT_NAME} width={112} height={112} quality={75} />
       </div>
       <div className="advisor-body">
-        <p className="advisor-eyebrow">Votre interlocutrice unique</p>
-        <p className="advisor-title">{title}</p>
-        <p className="advisor-text">
-          {text ||
-            `Je m'appelle ${AGENT_NAME}, agente Leggett depuis ${YEARS_EXPERIENCE} ans à Paris et en Île-de-France. Pas de plateforme ni de centre d'appel : c'est moi qui vous réponds, qui étudie votre bien et qui vous accompagne jusqu'à la signature.`}
-        </p>
+        <p className="advisor-eyebrow">{a.eyebrow}</p>
+        <p className="advisor-title">{title || a.title}</p>
+        <p className="advisor-text">{text || a.text}</p>
         <ul className="advisor-points">
-          <li><CheckCircle2 size={14} /> Rappel personnel sous 24h</li>
-          <li><CheckCircle2 size={14} /> Gratuit &amp; sans engagement</li>
-          <li><CheckCircle2 size={14} /> Données confidentielles</li>
+          {a.points.map((p) => <li key={p}><Check size={14} /> {p}</li>)}
         </ul>
         <div className="advisor-actions">
-          <Link href="/estimation" className="advisor-btn-main" onClick={() => trackClick(`${source}_estimation`)}>
-            Demander mon estimation
-          </Link>
+          <Link href={t.cta[0]} className="advisor-btn-main" onClick={() => trackClick(`${source}_cta`)}>{a.main}</Link>
           <a href={`tel:${PHONE}`} className="advisor-btn" onClick={() => trackClick(`${source}_tel`)}>
-            <PhoneCall size={15} /> {PHONE_DISPLAY}
+            <PhoneCall size={15} /> {lang === "en" ? PHONE_DISPLAY_INTL : PHONE_DISPLAY}
           </a>
           <a href={`mailto:${EMAIL}`} className="advisor-btn advisor-btn-light" onClick={() => trackClick(`${source}_mail`)}>
-            <Mail size={15} /> Écrire à Marie
+            <Mail size={15} /> {a.mail}
           </a>
         </div>
       </div>

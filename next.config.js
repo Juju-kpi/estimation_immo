@@ -5,6 +5,8 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [390, 640, 828, 1080, 1200, 1920],
     imageSizes: [64, 128, 256, 384],
+    // Qualités autorisées : 55 pour les photos d'ambiance, 75 pour les portraits et logos
+    qualities: [55, 75],
     minimumCacheTTL: 31536000, // 1 an
   },
 
@@ -47,8 +49,8 @@ const nextConfig = {
   // Pas de powered-by header
   poweredByHeader: false,
 
-  // Bundle analyzer (décommenter pour analyser)
-  // experimental: { bundleAnalyzer: true },
+  // Deux mises en page racines (français et anglais) : page 404 commune aux deux
+  experimental: { globalNotFound: true },
 };
 
 module.exports = nextConfig;
