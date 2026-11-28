@@ -10,7 +10,7 @@ const TITLE = "Vendre un pied-à-terre à Paris : garder, louer ou vendre";
 const DESC = "Pied-à-terre ou résidence secondaire à Paris : surtaxe de 60 %, règles de location, fiscalité de la plus-value. Comment choisir entre garder, louer ou vendre.";
 
 export const metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESC,
   alternates: alternatesFor(PATH),
   openGraph: { images: [OG_IMAGE], title: `${TITLE} | SellMyHome`, description: DESC, url: `${SITE_URL}${PATH}`, locale: "fr_FR" },

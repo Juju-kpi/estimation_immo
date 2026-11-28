@@ -4,8 +4,8 @@ import { alternatesFor } from "@/lib/routes";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 export const metadata = {
-  title: "Free property valuation in Paris, call back within 24 hours",
-  description: "Describe your Paris property in 3 minutes. Marie Houlier, Leggett agent, studies actual sales in your street and calls you back within 24 hours, in English or French.",
+  title: "Free property valuation in Paris",
+  description: "Describe your Paris property in 3 minutes. Marie Houlier, Leggett agent, studies actual sales in your street and calls you back within 24 hours.",
   alternates: alternatesFor("/en/valuation"),
   openGraph: {
     images: [OG_IMAGE],
