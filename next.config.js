@@ -39,6 +39,13 @@ const nextConfig = {
   // Redirections 301 (pages fusionnées — évite la cannibalisation SEO)
   async redirects() {
     return [
+      // Une seule adresse : www.sellmyhome.fr renvoie vers sellmyhome.fr (Search Console voyait les deux)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.sellmyhome.fr" }],
+        destination: "https://sellmyhome.fr/:path*",
+        permanent: true,
+      },
       { source: "/presentation", destination: "/agence-immobiliere-paris", permanent: true },
     ];
   },

@@ -15,6 +15,8 @@ export default function GuideSidebar() {
   const t = ui(lang);
   const s = t.sidebar;
   const src = `aside${pathname.replace(/\//g, "_")}`;
+  // Guides « vendre » (FR) : liste des situations de vente plutôt que les guides généraux
+  const situations = Boolean(s.situations) && pathname.startsWith("/vendre-");
   return (
     <aside className="guide-aside" aria-label={t.mobileAria}>
       <div className="aside-card aside-contact">
@@ -39,12 +41,21 @@ export default function GuideSidebar() {
         </ul>
       </div>
 
-      <nav className="aside-card aside-guides" aria-label={s.guidesTitle}>
-        <p className="aside-heading">{s.guidesTitle}</p>
-        {s.guides.filter(([href]) => href !== pathname).slice(0, 5).map(([href, label]) => (
-          <Link key={href} href={href}>{label}</Link>
-        ))}
-      </nav>
+      {situations ? (
+        <nav className="aside-card aside-guides" aria-label={s.situationsTitle}>
+          <p className="aside-heading">{s.situationsTitle}</p>
+          {s.situations.filter(([href]) => href !== pathname).map(([href, label]) => (
+            <Link key={href} href={href}>{label}</Link>
+          ))}
+        </nav>
+      ) : (
+        <nav className="aside-card aside-guides" aria-label={s.guidesTitle}>
+          <p className="aside-heading">{s.guidesTitle}</p>
+          {s.guides.filter(([href]) => href !== pathname).slice(0, 5).map(([href, label]) => (
+            <Link key={href} href={href}>{label}</Link>
+          ))}
+        </nav>
+      )}
 
       <div className="aside-card aside-partner">
         <p className="aside-heading">{t.partner}</p>
