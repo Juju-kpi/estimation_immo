@@ -902,6 +902,8 @@ a { text-underline-offset: 3px; }
 .site-footer-col h2 { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--c-accent-dark); margin-bottom: 6px; }
 .site-footer-bottom { max-width: var(--wrap); margin: 0 auto; padding: 22px 48px 30px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: var(--c-on-dark); }
 .site-footer-partner { display: flex; align-items: center; gap: 12px; }
+.site-footer-legal { display: block; margin-top: 6px; font-size: 12px; }
+.site-footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .site-footer-leggett { background: #FFFFFF; padding: 8px 12px; display: inline-flex; }
 @media (max-width: 960px) { .site-footer-inner { grid-template-columns: 1fr 1fr; padding: 56px 20px 32px; } .site-footer-brand { grid-column: 1 / -1; } .site-footer-bottom { padding: 20px; } }
 @media (max-width: 560px) { .site-footer-inner { grid-template-columns: 1fr; } }
@@ -1049,6 +1051,11 @@ a { text-underline-offset: 3px; }
 
 /* ── Guides et pages locales ── */
 .guide-shell { max-width: 1280px; padding: 40px 32px 88px; gap: 40px; grid-template-columns: minmax(0, 1fr) 320px; }
+/* Sous 1080 px la colonne de contact est masquée : le texte reprend toute la largeur.
+   À garder APRÈS la règle ci-dessus, sinon le texte se réduit à 30 px sur téléphone. */
+@media (max-width: 1080px) {
+  .guide-shell { grid-template-columns: minmax(0, 1fr); }
+}
 .guide-shell .seo-page { border-radius: 0; box-shadow: none; border: 1px solid var(--c-line); border-top: 3px solid var(--c-accent); padding: 56px 64px; }
 .seo-page h1, .guide-shell .seo-page h1 { font-size: 50px; line-height: 1.05; font-weight: 500; color: var(--c-primary); }
 .seo-page h2, .guide-shell .seo-page h2 { font-size: 32px; line-height: 1.15; font-weight: 500; color: var(--c-primary); margin-top: 52px; }
@@ -1306,6 +1313,13 @@ a.lp-bar-name:hover { border-bottom-color: var(--c-accent); }
 .ab-cta-link { font-family: var(--font-body); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid var(--c-accent-dark); padding-bottom: 4px; }
 @media (max-width: 1080px) { .ab-values { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 960px) { .ab-services { grid-template-columns: minmax(0, 1fr); } }
+.ab-frame-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 16px 0 0; }
+.ab-frame-list div { padding: 14px 0; border-top: 1px solid var(--c-line); }
+.ab-frame-list dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--c-text2); margin-bottom: 4px; }
+.ab-frame-list dd { margin: 0; color: var(--c-text); font-size: 15.5px; }
+.ab-frame-links { margin-top: 18px; font-size: 14.5px; }
+.ab-frame-links a { color: var(--c-primary); border-bottom: 1px solid var(--c-accent); text-decoration: none; }
+@media (max-width: 720px) { .ab-frame-list { grid-template-columns: minmax(0, 1fr); } }
 .pt-switches { margin: 8px 0 16px; align-items: center; }
 .pt-caption { caption-side: top; text-align: left; font-size: 13px; color: var(--c-text2); padding: 0 0 8px; }
 .pt-note { font-size: 14px; color: var(--c-text2); }

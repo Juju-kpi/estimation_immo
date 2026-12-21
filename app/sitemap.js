@@ -10,6 +10,8 @@ const lastModified = new Date(UPDATED_ISO);
 // Refonte prestige et version anglaise
 const REDESIGN = "2026-11-27";
 const NEW = "2026-10-15";
+// Mentions légales et cadre Leggett
+const LEGAL = "2026-12-21";
 
 // [chemin, fréquence, priorité, date de dernière modification éditoriale (facultative)]
 const pages = [
@@ -36,6 +38,7 @@ const pages = [
   ["/agence-immobiliere-paris", "monthly", 0.75],
   ["/nous", "monthly", 0.75, REDESIGN],
   ["/contact", "yearly", 0.7, REDESIGN],
+  ["/mentions-legales", "yearly", 0.3, LEGAL],
   ...ALL_LOCATIONS.map((l) => [`/estimation-immobiliere/${l.slug}`, "monthly", 0.85, REDESIGN]),
   // Version anglaise
   ["/en", "weekly", 0.9, REDESIGN],
@@ -46,6 +49,7 @@ const pages = [
   ["/en/paris-pied-a-terre", "monthly", 0.8, REDESIGN],
   ["/en/marie-houlier", "monthly", 0.7, REDESIGN],
   ["/en/contact", "yearly", 0.6, REDESIGN],
+  ["/en/legal-notice", "yearly", 0.3, LEGAL],
   ...PARIS.map((l) => [enPath(l), "monthly", 0.8, REDESIGN]),
 ];
 

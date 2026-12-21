@@ -20,8 +20,8 @@ for (const f of files) {
   const html = readFileSync(f, "utf8");
   const head = (html.match(/<title>(.*?)<\/title>/) || [, ""])[1] + " " + [...html.matchAll(/<meta (?:name|property)="(?:description|og:title|og:description)" content="([^"]*)"/g)].map((m) => m[1]).join(" ");
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
-  // Les numéros d'articles de loi (« article 815-3 ») sont des références officielles : on les ignore
-  const text = decode(head + " " + body).replace(/articles? \d+(?:-\d+)+/gi, "article");
+  // Les numéros d'articles et de textes de loi (« article 815-3 », « loi n° 70-9 ») sont des références officielles : on les ignore
+  const text = decode(head + " " + body).replace(/articles? \d+(?:-\d+)+/gi, "article").replace(/\b(?:n°|no\.)\s?\d+(?:-\d+)+/gi, "n°");
   const hits = [...text.matchAll(/.{0,30}(?:[–—]|(?<![\w/.:-])\d{1,4}-\d{1,4}(?![\w/])).{0,30}/g)].map((m) => m[0].trim());
   if (hits.length) {
     found += hits.length;

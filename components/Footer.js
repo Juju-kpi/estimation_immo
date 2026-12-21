@@ -38,7 +38,10 @@ export default function Footer() {
         ))}
       </div>
       <div className="site-footer-bottom">
-        <span>{t.rights}</span>
+        <span>
+          {t.rights}
+          <span className="site-footer-legal">{t.legalLine} · <Link href={t.legalLink[0]}>{t.legalLink[1]}</Link></span>
+        </span>
         <span className="site-footer-partner">
           <span>{t.partner}</span>
           <span className="site-footer-leggett"><Image src="/logo_leggett_svg.png" alt="Leggett International Real Estate" width={160} height={21} style={{ height: "auto" }} /></span>

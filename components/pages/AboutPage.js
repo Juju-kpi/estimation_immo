@@ -5,6 +5,7 @@ import { Breadcrumb } from "@/components/SeoBits";
 import { PARIS, IDF } from "@/lib/locations";
 import { enPath, frPath } from "@/lib/content/local";
 import { AGENT_NAME, PHONE, PHONE_DISPLAY, PHONE_DISPLAY_INTL, EMAIL, YEARS_EXPERIENCE } from "@/lib/site";
+import { LEGGETT as L } from "@/lib/legal";
 
 const ORD = (n) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
@@ -35,6 +36,15 @@ const C = {
     ],
     zonesTitle: "Où j'interviens",
     zonesText: "Les 20 arrondissements de Paris et les communes de l'Ouest et de l'Est parisien. Pour chaque secteur, les prix 2026 et ce qui fait la valeur d'un bien :",
+    frameTitle: "Le cadre de mon activité",
+    frameText: `J'exerce en agent commercial indépendant au sein de ${L.name}, réseau membre de la FNAIM. Chaque mandat que je vous propose est couvert par la carte professionnelle, la garantie financière et l'assurance de Leggett :`,
+    frame: [
+      ["Carte professionnelle", `${L.card}, délivrée par la ${L.cardCci}`],
+      ["Garantie financière", `${L.guaranteeAmount}, ${L.guarantor}`],
+      ["Responsabilité civile professionnelle", "MMA IARD"],
+      ["Médiateur de la consommation", L.mediator],
+    ],
+    frameLinks: [["/mentions-legales", "Toutes les mentions légales"], [L.urlFr, "Le réseau Leggett Immobilier"]],
     ctaTitle: "Parlons de votre projet",
     ctaText: "Un appel suffit pour faire le point, sans engagement.",
     ctaButtons: [["/estimation", "Demander une estimation"], ["/contact", "M'écrire"]],
@@ -66,6 +76,15 @@ const C = {
     ],
     zonesTitle: "Where I work",
     zonesText: "All 20 arrondissements of Paris, plus the towns west and east of the city. Prices for 2026 and what drives value, area by area:",
+    frameTitle: "The framework I work within",
+    frameText: `I work as an independent agent with ${L.name}, a member of FNAIM, the French federation of estate agents. Every mandate I offer you is covered by Leggett's professional licence, financial guarantee and insurance:`,
+    frame: [
+      ["Professional licence", `${L.card}, issued by the CCI Dordogne`],
+      ["Financial guarantee", `${L.guaranteeAmount}, ${L.guarantor}`],
+      ["Professional liability insurance", "MMA IARD"],
+      ["Consumer mediator", L.mediator],
+    ],
+    frameLinks: [["/en/legal-notice", "Full legal notice"], [L.urlEn, "The Leggett network"]],
     ctaTitle: "Let's talk about your plans",
     ctaText: "One call is enough to take stock, with no commitment, at a time that suits your time zone.",
     ctaButtons: [["/en/valuation", "Request a valuation"], ["/en/contact", "Write to me"]],
@@ -129,6 +148,19 @@ export default function AboutPage({ lang = "fr" }) {
           <p className="lp-source">{c.zonesText}</p>
           <ul className="ab-zones">{zones.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
         </div>
+      </section>
+
+      <section className="lp-section ab-frame">
+        <h2>{c.frameTitle}</h2>
+        <p className="lp-source">{c.frameText}</p>
+        <dl className="ab-frame-list">
+          {c.frame.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <p className="ab-frame-links">
+          <Link href={c.frameLinks[0][0]}>{c.frameLinks[0][1]}</Link>
+          {" · "}
+          <a href={c.frameLinks[1][0]} target="_blank" rel="noopener">{c.frameLinks[1][1]}</a>
+        </p>
       </section>
 
       <section className="lp-cta">
