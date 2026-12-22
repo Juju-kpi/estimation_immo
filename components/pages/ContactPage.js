@@ -2,7 +2,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/forms/ContactForm";
 import { Breadcrumb } from "@/components/SeoBits";
-import { AGENT_NAME, PHONE, PHONE_DISPLAY, PHONE_DISPLAY_INTL, EMAIL } from "@/lib/site";
+import { AGENT_NAME, PHONE, PHONE_DISPLAY, PHONE_DISPLAY_INTL, EMAIL, GOOGLE_REVIEW_URL } from "@/lib/site";
 
 const SUBJECTS = [
   ["Vendre", "Vendre un bien", "Selling a property"],
@@ -19,6 +19,8 @@ const C = {
     lead: "Vendre, acheter ou simplement connaître la valeur d'un bien : votre message arrive directement chez Marie, et c'est elle qui vous répond, sous 24 heures. Pas de standard, pas de centre d'appel.",
     direct: "En direct",
     next: "Ce qui se passe ensuite",
+    reviewText: "Vous avez vendu ou acheté avec Marie ?",
+    reviewLink: "Laisser un avis Google",
     steps: [
       "Marie lit votre message et vous rappelle, ou vous répond par e-mail, sous 24 heures.",
       "Vous faites le point ensemble sur votre projet, vos délais et vos questions.",
@@ -40,6 +42,8 @@ const C = {
     lead: "Selling, buying or simply curious about what a property is worth: your message goes straight to Marie, and she replies herself within 24 hours, in English or French. No switchboard, no call centre.",
     direct: "Direct line",
     next: "What happens next",
+    reviewText: "Have you sold or bought with Marie?",
+    reviewLink: "Leave a Google review",
     steps: [
       "Marie reads your message and calls or emails you back within 24 hours, at a time that suits your time zone.",
       "You talk through your plans, your timing and your questions.",
@@ -77,6 +81,7 @@ export default function ContactPage({ lang = "fr" }) {
           <ol className="vp-steps">
             {c.steps.map((s, i) => <li key={i}><span className="vp-step-num">{String(i + 1).padStart(2, "0")}</span><span><span>{s}</span></span></li>)}
           </ol>
+          <p className="cp-review">{c.reviewText} <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener" data-track={`contact_avis_${lang}`}>{c.reviewLink}</a></p>
         </aside>
       </section>
     </main>

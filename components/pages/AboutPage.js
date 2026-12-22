@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/SeoBits";
 import { PARIS, IDF } from "@/lib/locations";
 import { enPath, frPath } from "@/lib/content/local";
-import { AGENT_NAME, PHONE, PHONE_DISPLAY, PHONE_DISPLAY_INTL, EMAIL, YEARS_EXPERIENCE } from "@/lib/site";
+import { AGENT_NAME, PHONE, PHONE_DISPLAY, PHONE_DISPLAY_INTL, EMAIL, YEARS_EXPERIENCE, GOOGLE_REVIEW_URL } from "@/lib/site";
 import { LEGGETT as L } from "@/lib/legal";
 
 const ORD = (n) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
@@ -45,6 +45,7 @@ const C = {
       ["Médiateur de la consommation", L.mediator],
     ],
     frameLinks: [["/mentions-legales", "Toutes les mentions légales"], [L.urlFr, "Le réseau Leggett Immobilier"]],
+    review: ["Vous avez vendu ou acheté avec moi ?", "Laisser un avis Google"],
     ctaTitle: "Parlons de votre projet",
     ctaText: "Un appel suffit pour faire le point, sans engagement.",
     ctaButtons: [["/estimation", "Demander une estimation"], ["/contact", "M'écrire"]],
@@ -85,6 +86,7 @@ const C = {
       ["Consumer mediator", L.mediator],
     ],
     frameLinks: [["/en/legal-notice", "Full legal notice"], [L.urlEn, "The Leggett network"]],
+    review: ["Have you sold or bought with me?", "Leave a Google review"],
     ctaTitle: "Let's talk about your plans",
     ctaText: "One call is enough to take stock, with no commitment, at a time that suits your time zone.",
     ctaButtons: [["/en/valuation", "Request a valuation"], ["/en/contact", "Write to me"]],
@@ -161,6 +163,7 @@ export default function AboutPage({ lang = "fr" }) {
           {" · "}
           <a href={c.frameLinks[1][0]} target="_blank" rel="noopener">{c.frameLinks[1][1]}</a>
         </p>
+        <p className="ab-frame-links">{c.review[0]} <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener" data-track={`about_avis_${lang}`}>{c.review[1]}</a></p>
       </section>
 
       <section className="lp-cta">

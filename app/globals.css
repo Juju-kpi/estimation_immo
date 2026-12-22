@@ -1299,6 +1299,8 @@ a.lp-bar-name:hover { border-bottom-color: var(--c-accent); }
 .cp-photo img { object-fit: cover; }
 .cp-mail { margin: 0; }
 .cp-mail a { color: var(--c-primary); border-bottom: 1px solid var(--c-accent); text-decoration: none; font-weight: 500; }
+.cp-review { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--c-line); font-size: 14.5px; color: var(--c-soft); }
+.cp-review a { color: var(--c-primary); border-bottom: 1px solid var(--c-accent); text-decoration: none; font-weight: 500; white-space: nowrap; }
 .vf textarea { width: 100%; box-sizing: border-box; border: 1px solid #CFCDC7; border-radius: 0; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--c-text); resize: vertical; min-height: 150px; }
 .vf textarea:focus { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 1px var(--c-primary); }
 .vf-success { color: #1F5B3A; background: #EDF5EF; border-left: 2px solid #2F7A4F; padding: 12px 14px; margin: 0; font-size: 14.5px; }
