@@ -1,10 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { displayFont, bodyFont } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/site";
-
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500"], variable: "--font-display-face", display: "swap" });
-const body = Montserrat({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-body-face", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -15,7 +12,7 @@ export const metadata = {
 // Page 404 commune aux versions française et anglaise
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable}`}>
+    <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
         <main className="notfound">
           <p className="notfound-code">404</p>
