@@ -1,8 +1,8 @@
 export const metadata = {
-  title: "Chasseur immobilier Paris : biens off-market",
-  description: "Marie Houlier cherche pour vous à Paris et en proche banlieue : biens off-market, visites triées, négociation au juste prix. Premier échange gratuit.",
+  title: { absolute: "Chasseur immobilier Paris : tarifs et biens off-market" },
+  description: "Tarifs d'un chasseur immobilier à Paris (1 à 3 % du prix, payés au succès), biens off-market, visites triées, négociation : Marie Houlier cherche pour vous.",
   alternates: { canonical: "https://sellmyhome.fr/chasseur-paris" },
-  openGraph: { images: [OG_IMAGE], title: "Chasseur immobilier Paris : biens off-market | SellMyHome", description: "Marie Houlier cherche pour vous à Paris et en proche banlieue : biens off-market, visites triées, négociation au juste prix. Premier échange gratuit.", url: "https://sellmyhome.fr/chasseur-paris" },
+  openGraph: { images: [OG_IMAGE], title: "Chasseur immobilier Paris : tarifs et biens off-market | SellMyHome", description: "Tarifs d'un chasseur immobilier à Paris (1 à 3 % du prix, payés au succès), biens off-market, visites triées, négociation : Marie Houlier cherche pour vous.", url: "https://sellmyhome.fr/chasseur-paris" },
 };
 import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
